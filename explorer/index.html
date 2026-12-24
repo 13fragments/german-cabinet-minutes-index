@@ -55,6 +55,13 @@
       <div class="intro">
         <button id="open-topics" class="compact" aria-label="Browse topics"><svg><use href="#list"/></svg>Topics</button>
         <div class="title"><h2 id="term"></h2><span id="summary"></span></div>
+      </div>
+      <div class="match-tools">
+        <div id="fields" role="group" aria-label="Where the topic matched">
+          <button data-field="any">All matches <span></span></button>
+          <button data-field="heading">Heading <span></span></button>
+          <button data-field="body">Body <span></span></button>
+        </div>
         <label class="expand"><input type="checkbox" id="expand"> Include cited items <span id="extra"></span></label>
       </div>
       <div class="chart">
@@ -65,6 +72,7 @@
     </section>
     <section class="filters" aria-label="Filter results">
       <label><select id="year" aria-label="Year"><option value="">All years</option></select><svg><use href="#chevron"/></svg></label>
+      <label id="end-year" hidden><select id="through" aria-label="Through year"><option value="">End year</option></select><svg><use href="#chevron"/></svg></label>
       <label><select id="body" aria-label="Meeting type"><option value="">All meetings</option><option value="minute">Cabinet</option><option value="committee">Committee</option></select><svg><use href="#chevron"/></svg></label>
       <label><select id="scope" aria-label="References"><option value="">All links</option><option value="linked">Linked</option><option value="citing">Cites</option><option value="cited">Cited by</option></select><svg><use href="#chevron"/></svg></label>
       <button id="reset" aria-label="Reset" title="Clear search, topic and filters"><svg aria-hidden="true"><use href="#close"/></svg><span>Reset</span></button>
@@ -91,11 +99,12 @@
   <h2 id="about-title">About the index</h2>
   <p>13fragments prepared this independent index of 2,409 German federal cabinet and committee meetings from the <a href="https://kabinettsprotokolle.bundesarchiv.de/" target="_blank" rel="noopener">Bundesarchiv online edition</a>. Follow the source link on an item to read the original minutes.</p>
   <h3>Finding a discussion</h3>
-  <p>Search a German topic, a date such as 1963-01-25, or an item ID. The 42 topic rules match words in available headings. Only 8,316 of 21,561 items have tags. Untagged items can still be relevant.</p>
+  <p>Search a German topic label, a date such as 1963-01-25, or an item ID. The 42 rules look for words and stems in screened headings and agenda bodies. They match 14,628 of 21,561 items. A match can be incidental. The search box does not search arbitrary words in the original text.</p>
+  <p>Choose Heading or Body to inspect matches in that field. An item can match both. Counts include direct matches within the selected years. To see a range, choose a start year and an end year. Try <strong>Wiedervereinigung</strong> from 1989 through 1991.</p>
   <p>Topic counts and small charts cover the entire index. Each small chart has its own scale. The main chart counts items under the current filters before you choose a year. Turn on “Include cited items” to add items one citation away. Orange segments show the additions.</p>
   <h3>Reading the references</h3>
   <p>The 24,504 references link items across meetings. An arc joins the open item (black point) to one other item. Points follow date order at equal spacing. Editors can link to earlier or later meetings. Mutual links count once in each item's list.</p>
-  <p>Editorial references are scarce after 1976. The retrieval benchmark covers 1949–1976 only. Just 72 of 1,043 items in 1992–1995 have a topic tag. Gaps in tags or links do not establish a change in policy activity.</p>
+  <p>Editorial references are scarce after 1976. The retrieval benchmark covers 1949–1976 only and uses heading tags. Just 285 of 1,043 items in 1992–1995 have any topic tag. Gaps in tags or links do not establish a change in policy activity.</p>
   <p lang="de">Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: <a href="https://kabinettsprotokolle.bundesarchiv.de/">https://kabinettsprotokolle.bundesarchiv.de/</a>, Stand des Datenexports: 23.12.2026.</p>
 </dialog>
 <dialog id="citation" aria-labelledby="cite-title">

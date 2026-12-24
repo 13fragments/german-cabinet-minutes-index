@@ -40,7 +40,7 @@ function sparkline(rows) {
   return svg
 }
 
-function drawYears(rows, extras, year) {
+function drawYears(rows, extras, year, through) {
   const chart = get('years'), hint = get('hint')
   const bins = distribution(rows)
   const added = distribution(rows.filter(r=>extras.has(r.id)))
@@ -62,7 +62,8 @@ function drawYears(rows, extras, year) {
   for (const [i,y] of years.entries()) {
     const n = bins[i], extra = added[i]
     const b = button('bucket',e=>{
-      get('year').value = y===+get('year').value ? '' : String(y)
+      get('year').value = y===+get('year').value && !through ? '' : String(y)
+      get('through').value = ''
       refresh()
       if (e.detail===0) {
         for (const yearButton of chart.children) yearButton.tabIndex = -1
@@ -72,7 +73,7 @@ function drawYears(rows, extras, year) {
     })
     const description = String(y)+' · '+label(n)+(extra?' ('+count(extra)+' added)':'')
     b.setAttribute('aria-label',description)
-    b.setAttribute('aria-pressed',String(+year===y))
+    b.setAttribute('aria-pressed',String(Boolean(year) && y>=+year && y<=+(through||year)))
     b.tabIndex = i===pointer ? 0 : -1
     const bar = node('span','bar')
     bar.style.height = 100*n/max+'%'

@@ -14,6 +14,10 @@ configs:
     data_files:
       - split: train
         path: items/train.parquet
+  - config_name: matches
+    data_files:
+      - split: train
+        path: matches/train.parquet
   - config_name: references
     data_files:
       - split: train
@@ -32,7 +36,7 @@ configs:
 
 [Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Source and offline downloads](https://github.com/13fragments/german-cabinet-minutes-index)
 
-Follow 24,504 editorial references among 21,561 agenda items. 13fragments prepared this independent index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its official publication separately.
+Find 44,400 topic matches in 14,628 agenda items and follow 24,504 editorial references. 13fragments prepared this independent index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its official publication separately.
 
 > Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: https://kabinettsprotokolle.bundesarchiv.de/, Stand des Datenexports: 23.12.2026.
 
@@ -45,14 +49,30 @@ This derivative contains dates, meeting types, agenda positions, identifiers, li
 | Task | File or table | What to use |
 |---|---|---|
 | Locate an item | `items` | `date`, `record_type`, `position`, `source_url` |
-| Filter by policy topic | `items`, [topic rules](topics.json) | `topics` |
+| Filter by policy topic | `matches`, [topic rules](topics.json) | `topic`, `matched_in` |
 | Follow a reference | `references` | `source_id`, `target_id`, `occurrences`, `note_occurrences` |
 | Evaluate retrieval | `queries`, `qrels` | `query_id`, `before`, `split`, `generic`, `item_id`, `relevance` |
 | Rebuild locally | [Recipe](recipe.zip) | Original ZIP, Python 3.12 or later, and uv |
 
+## Find discussions of German reunification
+
+[Open the 1989–1991 example](https://13fragments-german-cabinet-minutes-index.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991) or download the [topic table](matches/train.csv.gz) (487 kB). The heading rule for *Wiedervereinigung* finds five items. The same rule finds 42 in the screened bodies. Four items match both fields, giving 43 distinct items from 32 meetings.
+
+The new `matches` table has one row per item and matching topic. The `matched_in` values are `heading`, `body`, or `both`. Use `item_id` to join to the index. The dates, agenda positions, and links also appear here so readers can open the CSV on its own. Run this query in DuckDB from the dataset folder.
+
+```sql
+SELECT date, position, matched_in, source_url
+FROM read_parquet('matches/train.parquet')
+WHERE topic = 'Wiedervereinigung'
+  AND date BETWEEN '1989-01-01' AND '1991-12-31'
+ORDER BY date, position;
+```
+
+In v1.2.0 the same 42 rules also scan the available body text without footnotes. They identify 6,312 additional items. The screen omits some fields and replaces some quotations with omission markers. A word can occur in passing or in a ministry name. A missing match gives no evidence that the cabinet ignored a topic. For 1992–1995, 285 of 1,043 items have any tag.
+
 ## Try a citation search
 
-The four tables come in Parquet and JSON Lines. Each train file holds a complete table. For evaluation, use the split column in the queries table.
+The four original tables come in Parquet and JSON Lines. The new topic table comes in Parquet and compressed CSV. Each train file holds a complete table. For evaluation, use the split column in the queries table.
 
 Run this example in DuckDB from the dataset directory. It finds directly cited items without the same Schuman Plan tag. An item ID combines the meeting ID and agenda fragment.
 
@@ -67,7 +87,7 @@ WHERE list_contains(a.topics, 'Schuman-Plan')
 ORDER BY 1, 3;
 ```
 
-The 42 rules match German words and stems in available headings. They assign at least one tag to 8,316 items. Labels come from a fixed vocabulary. An empty list means no match or an unavailable heading.
+The original `items.topics` field uses only the available headings. It assigns at least one tag to 8,316 items. An empty list means no match or an unavailable heading. We kept these tags and all benchmark files unchanged. The retrieval scores below use only the original fields.
 
 Check the original before interpreting a tag. Changes in editorial practice and screening affect coverage.
 
@@ -124,6 +144,8 @@ uv run prepare_release.py /path/to/export.zip --out private
 uv run private/hub/evaluate.py private/hub --json
 uv run prepare_index.py private --out index
 ```
+
+For the new table, save [match_topics.py](match_topics.py) beside the extracted recipe. Run `uv run match_topics.py private/hub --dataset index/dataset --out matches --json`. It checks input digests, emits only fixed labels and index metadata, and verifies the CSV digest before writing either file. The uncompressed CSV SHA-256 is `df0c23f2b90f3cd0311c2cd5ec5ada2b86abfdc58341ca374dd2b32ac0b8b9ca`.
 
 - ZIP SHA-256 `92ff566510c1d5c9ea37532cca0c06106de120d9b14810cd7d5c69b49055e377`
 - Builder revision `c78048fd447886a76dca718413f2c40cdcc6dc83`

@@ -83,7 +83,20 @@ aside {flex:0 0 var(--rail);background:var(--surface);border-right:1px solid var
 #extra {font:12px var(--mono);color:var(--slate)}
 .expand:has(:checked) #extra {color:#ac4713}
 .expand:has(:disabled) {color:var(--muted)}
-.chart {position:relative;margin:26px 8px 36px 39px;height:clamp(85px,14vh,170px)}
+.match-tools,#fields {display:flex;align-items:center;gap:21px}
+.match-tools {margin-top:8px;justify-content:space-between;flex-wrap:wrap;row-gap:5px}
+#fields button {height:31px;color:var(--slate);border-bottom:2px solid transparent;font-size:13px;gap:6px}
+#fields button[aria-pressed=true] {border-color:currentColor;color:var(--blue);font-weight:620}
+#fields span {font:12px var(--mono)}
+.match-source,.source-label {font:11px var(--mono);letter-spacing:.025em;color:var(--slate);text-transform:uppercase}
+.match-source {margin-left:4px}
+.source-label {width:57px}
+.tags .match-tag {font-weight:670}
+.more-tags {font-size:13px;margin-top:8px;color:var(--slate)}
+.more-tags summary {cursor:pointer;width:fit-content}
+.more-tags summary:hover {color:var(--blue)}
+.expand {margin-left:auto}
+.chart {position:relative;margin:23px 8px 36px 39px;height:clamp(75px,12vh,155px)}
 #scale,#years {position:absolute;inset:0}
 .gridline {display:flex;align-items:center;position:absolute;left:0;right:0;height:0;border-bottom:1px dashed #dfe4ea;color:var(--slate);font:11px/1 var(--mono)}
 .gridline span {position:absolute;right:calc(100% + 11px)}
@@ -101,7 +114,7 @@ aside {flex:0 0 var(--rail);background:var(--surface);border-right:1px solid var
 .peak {color:var(--ink);padding:0 2px 4px;background:#fff;font-size:12px}
 .bucket[aria-pressed=true] .tick {color:var(--blue);font-weight:bold}
 #hint {position:absolute;top:-19px;background:var(--ink);color:#fff;font:12px var(--mono);border-radius:3px;padding:5px 8px;pointer-events:none;z-index:2;max-width:100%}
-.filters {gap:8px;padding:12px var(--pad) 17px;border-bottom:1px solid var(--line);font-size:13px;font-weight:510}
+.filters {gap:8px;padding:12px var(--pad) 17px;border-bottom:1px solid var(--line);font-size:13px;font-weight:510;flex-wrap:wrap}
 .filters label {position:relative;border:1px solid #cfd5dc;border-radius:5px}
 .filters label svg {position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}
 select {appearance:none;height:32px}
@@ -248,7 +261,11 @@ dialog a {color:var(--blue);display:inline;text-decoration:underline}
   .title {grid-column:1;grid-row:1;gap:9px}
   #term {font-size:22px}
   #open-topics {grid-column:2;grid-row:1;justify-self:end;margin:0;color:var(--blue);font-size:13px}
-  .expand {font-size:13px;grid-column:1/-1}
+  .match-tools {margin-top:4px}
+  .expand {font-size:12px;margin-left:0}
+  #fields {gap:15px}
+  #fields button {font-size:12px;gap:4px}
+  #fields span {font-size:11px}
   .chart {height:clamp(50px,10dvh,100px);margin:23px 10px 27px 28px}
   .gridline span {right:calc(100% + 5px)}
   .gridline,.peak,.tick {font-size:10px}
@@ -279,6 +296,12 @@ dialog a {color:var(--blue);display:inline;text-decoration:underline}
   .arc-tip {font-size:11px}
 }
 @media(max-width:600px) {
+  .filters:has(#end-year:not([hidden])) #coverage {display:none}
+  .filters:has(#end-year:not([hidden])) #export {margin-left:auto}
+  .filters:has(#end-year:not([hidden])) #reset {margin:0;width:18px}
+  .filters:has(#end-year:not([hidden])) #reset svg {display:block}
+  .filters:has(#end-year:not([hidden])) #reset span {display:none}
+  .filters:has(#end-year:not([hidden])) {gap:3px}
   #coverage {margin-left:auto}
   #coverage span {display:none}
   #coverage svg {width:17px}
@@ -297,6 +320,8 @@ dialog a {color:var(--blue);display:inline;text-decoration:underline}
   .filters {font-size:11.5px}
 }
 @media(max-width:380px) {
+  #fields {gap:10px}
+  #fields button {font-size:11px}
   :root {--pad:11px}
   .mark {width:25px}
   h1 {font-size:19px}

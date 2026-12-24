@@ -16,6 +16,20 @@ Choose a topic or search by date or item ID. Select a year to filter results. Th
 
 > Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: https://kabinettsprotokolle.bundesarchiv.de/, Stand des Datenexports: 23.12.2026.
 
-The index spans 1949–1995. Retrieval queries span 1949–1976. The explorer opens on *Europa*, the most frequent tag. Each topic chart has its own scale. Rules assign tags to 8,316 of 21,561 agenda items. Gaps in tags or links tell you little about what the cabinet discussed.
+## Scope
 
-The explorer uses the v1.0.0 dataset and contains no archival prose. [Download the HTML](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.1.0/cabinet-index.html) to explore offline. It includes the data, both fonts, and their licenses.
+The index spans 1949–1995 and retrieval queries span 1949–1976. The explorer opens on *Europa*. Each topic chart has its own scale.
+
+Rules tag 14,628 of 21,561 items using screened headings and bodies. Topic labels can reflect incidental mentions. Some text was unavailable for matching.
+
+[Explore German reunification in 1989–1991](https://13fragments-german-cabinet-minutes-index.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991). The 43 results include 38 that match only in the body. The 42 topic rules identify 6,312 additional items across the index. The search box accepts topic labels, dates, and IDs. Read the underlying text at the edition.
+
+| Task | Control | What to expect |
+|---|---|---|
+| Compare fields | Heading or Body | An item can match both |
+| Select a period | Year, then End year | Inclusive dates |
+| Follow references | Include cited items | One outgoing step |
+| Save results | Export CSV | Field labels and source links |
+| Cite a record | Cite | Date, position, and source URL |
+
+The explorer uses the v1.2.0 dataset and contains no archival prose. [Download the HTML](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.0/cabinet-index.html) to explore offline. It includes the data, both fonts, and their licenses.

@@ -40,8 +40,11 @@ function result(row,added) {
   date.dateTime = row.date
   line.append(date)
   if (added) line.append(node('span','added-label','Cited'))
+  else if (searchedTags.size) line.append(node('span','match-source',matchLocation(row)))
   const info = node('span','item-info',bodyName(row)+' · '+itemName(row))
-  const other = row.tags.filter(t=>t!==topic)
+  const other = searchedTags.size>1 && !added
+    ? row.tags.filter(t=>searchedTags.has(t))
+    : row.tags.filter(t=>!searchedTags.has(t))
   if (other.length) info.append(node('span','other',' · '+other.join(', ')))
   const title = node('span','item-name')
   title.append(line,info)
@@ -76,7 +79,9 @@ function connections(row) {
     totals[type]++
     const direction = node('span','direction '+type,names[type])
     direction.prepend(icon(type==='mutual'?'both':relation.out?'arrow':'back'))
-    const text = node('span','ref-title',item.tags.join(' · ') || bodyName(item))
+    const first = item.tags.slice(0,3).join(' · ')
+    const rest = item.tags.length>3 ? ' +'+(item.tags.length-3) : ''
+    const text = node('span','ref-title',first+rest || bodyName(item))
     const itemText = ' · '+itemName(item)
     text.append(node('span','',itemText))
     entry.append(node('time','',shortDate(item)),text,direction)
@@ -128,13 +133,29 @@ function read(row) {
   citeButton.prepend(icon('copy'))
   actions.append(citeButton,original)
   head.append(identity,actions)
-  const tags = node('div','tags')
-  tags.append(icon('tag'))
-  if (!row.tags.length) tags.append(node('span','muted','No topic assigned'))
-  for (const t of row.tags) {
-    const tag = button('',()=>chooseTopic(t),t)
-    tag.lang = 'de'
-    tags.append(tag)
+  pane.append(head)
+  if (!row.tags.length) pane.append(node('p','muted tags','No topic assigned'))
+  const primary = row.tags.filter(t=>searchedTags.has(t))
+  const secondary = node('details','more-tags')
+  const collapse = row.tags.length>6 && primary.length>0 && primary.length<row.tags.length
+  if (collapse) secondary.append(node('summary','',count(row.tags.length-primary.length)+' other topics'))
+  for (const [key,label] of [['heading','Heading'],['body','Body'],['both','Both']]) {
+    const names = row.tags.filter(t=>locationOf(row,t)===key)
+    if (!names.length) continue
+    const line = node('div','tags')
+    const more = node('div','tags')
+    line.append(node('span','source-label',label))
+    more.append(node('span','source-label',label))
+    for (const t of names) {
+      const tag = button('',()=>chooseTopic(t),t)
+      tag.lang = 'de'
+      if (searchedTags.has(t)) tag.classList.add('match-tag')
+      if (collapse && !searchedTags.has(t)) more.append(tag)
+      else line.append(tag)
+    }
+    if (line.childElementCount>1) pane.append(line)
+    if (more.childElementCount>1) secondary.append(more)
   }
-  pane.append(head,tags,connections(row))
+  if (collapse) pane.append(secondary)
+  pane.append(connections(row))
 }

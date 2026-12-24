@@ -11,7 +11,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-EXAMPLE = "https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/passages/train.jsonl"
+EXAMPLE = "https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/passages/train.jsonl"
 EXPECTED = "49b2753888d905c3c6ec418dff611db13da51fb6fc45756fe17f17821294318d"
 
 

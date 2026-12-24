@@ -1,6 +1,8 @@
-# German cabinet procedures
+# German cabinet minutes — Selected procedural passages
 
-Search 663 German agenda items from 485 meetings. Find the wording the cabinet used to defer a bill, record agreement, or close an item without comment. The [Parquet file](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/passages/train.parquet) is 56,519 bytes.
+**663 of 21,561 agenda items (3.1%).** This selection contains 449 short agenda bodies and 214 marked excerpts from 485 meetings. The median passage is four words long. The longest is 23 words.
+
+Use these passages to study how the cabinet recorded agreement, deferred a bill, or closed an item without comment. For broader research, [search the reference index](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) and follow its links to the original discussions. The [Parquet file](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/passages/train.parquet) is 56,519 bytes.
 
 13fragments prepared this independent selection from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its official publication separately. The source is the curated online text. The underlying research files remain outside this collection.
 
@@ -8,7 +10,7 @@ Search 663 German agenda items from 485 meetings. Find the wording the cabinet u
 
 ## Scope
 
-**Text covers 663 of 21,561 indexed items (3.1%).** The [reference index](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) covers 1949–1995. This sample spans December 13, 1949, to January 22, 1992. It contains no text for 1961 or 1993–1995 and just one item for 1992. See [counts by year](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/years.csv).
+The [reference index](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) covers 1949–1995. The selected passages span December 13, 1949, to January 22, 1992. It contains no text for 1961 or 1993–1995 and just one item for 1992. See [counts by year](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/years.csv).
 
 | Status | Items | What readers get |
 |---|---:|---|
@@ -16,7 +18,7 @@ Search 663 German agenda items from 485 meetings. Find the wording the cabinet u
 | `redacted` | 214 | Heading and final paragraph only. A leading `[…]` marks all omitted context |
 | `source_only` | 20,898 | Index metadata and source link. Heading, text, subject, and procedure are null |
 
-The selection favors short, recurring language. In 285 entries, the closing paragraph records no comments or discussion. Use the sample to study wording. It cannot tell you the proportion of bills adopted, how contentious an issue was, or how cabinet practice changed over time.
+The selection favors short, recurring language. In 285 entries, the closing paragraph records no comments or discussion. This selection cannot tell you the proportion of bills adopted, how contentious an issue was, or how cabinet practice changed over time.
 
 | Task | Start with | Requirements |
 |---|---|---|
@@ -31,7 +33,7 @@ The selection favors short, recurring language. In 285 entries, the closing para
 Run this from any directory. The script downloads the 318,097-byte passages file, checks its digest, and finds the July 18, 1984, entry for the Bundesarchivgesetz. Follow the printed link for the preceding discussion.
 
 ```sh
-base=https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0
+base=https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0
 uv run "$base/explore.py" --example
 ```
 
@@ -49,7 +51,7 @@ Choose `passages` for text or `coverage` for one row per index item. The 663 pas
 
 The fields `item_id`, `date`, `record_type`, `position`, and `source_url` come from the reference index. The date uses YYYY-MM-DD. Position counts agenda items from one. The [reference explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) shows the original index. Its separate retrieval benchmark has queries from 1949–1976 only.
 
-The `subject` field identifies 288 draft laws, 34 draft regulations, and 341 items under five recurring headings. The `procedure` field classifies the wording of the closing paragraph. For example, `agreement` can concern an amendment or a proposal. A `resolution` can concern a procedural step. Neither label establishes that a law passed. Check the [204 exact paragraphs and labels](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/formulas.csv) and read the complete source before interpreting a decision.
+The `subject` field identifies 288 draft laws, 34 draft regulations, and 341 items under five recurring headings. The `procedure` field classifies the wording of the closing paragraph. For example, `agreement` can concern an amendment or a proposal. A `resolution` can concern a procedural step. Neither label establishes that a law passed. Check the [204 exact paragraphs and labels](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/formulas.csv) and read the complete source before interpreting a decision.
 
 ## How we selected text
 
@@ -62,12 +64,12 @@ The renderer normalizes whitespace and omits notes and index entries. It retains
 
 The labels come from rules. No person reviewed each item. A missing text can reflect the scope, markup, wording, empty source fields, or screening. The status records what this release includes. It makes no claim about the rights or sensitivity of individual source passages.
 
-## Reproduce the sample
+## Reproduce the selection
 
-For the data and code digests, see the [report](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/report.json) and [checksums](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0/SHA256SUMS). If you have the exact December 23 delivery, follow the [index recipe](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index/blob/v1.0.0/README.md#local-text-and-provenance) in a private directory. After creating `private/hub`, run these commands from the extracted recipe directory.
+For the data and code digests, see the [report](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/report.json) and [checksums](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0/SHA256SUMS). If you have the exact December 23 delivery, follow the [index recipe](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index/blob/v1.0.0/README.md#local-text-and-provenance) in a private directory. After creating `private/hub`, run these commands from the extracted recipe directory.
 
 ```sh
-base=https://huggingface.co/datasets/13fragments/german-cabinet-procedures/resolve/v1.0.0
+base=https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/resolve/v1.0.0
 index=https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index/resolve/v1.0.0
 curl -fsSL "$base/build.py" -o build.py
 curl -fsSL "$base/formulas.csv" -o formulas.csv
@@ -82,4 +84,4 @@ Keep the XML, preview, and review files private. The [public repository](https:/
 
 The Bundesarchiv marks the XML as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en). Third-party rights can still apply. The selection covers institutional headings and procedural wording. It excludes embedded documents, quotations identified by the screening rules, and named participants.
 
-13fragments maintains the dataset. Our research interest is to make cabinet procedures searchable while limiting exposure of personal information. We omit the surrounding discussion, except where the entire body fits the short format above. Source links lead to the edition, where more context can identify individuals. For a correction or removal request, [open a dataset discussion](https://huggingface.co/datasets/13fragments/german-cabinet-procedures/discussions) with just the item ID and the request. Please leave out personal details and source passages.
+13fragments maintains the dataset. Our research interest is to make cabinet procedures searchable while limiting exposure of personal information. We omit the surrounding discussion, except where the entire body fits the short format above. Source links lead to the edition, where more context can identify individuals. For a correction or removal request, [open a dataset discussion](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-selected-passages/discussions) with just the item ID and the request. Please leave out personal details and source passages.

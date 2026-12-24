@@ -1,6 +1,7 @@
-"""Build the standalone Space from the published v1.0.0 index."""
+"""Build the standalone Space from the v1.2.0 index and its topic matches."""
 
 import base64
+import csv
 import gzip
 import hashlib
 import io
@@ -10,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "dataset"
 SPACE = HERE.parent / "space"
-INDEX = "97d1174c724879ce3b512ffc75c1623c67081c86a20e7d26512fb2ff912dd091"
+INDEX = "1830ed4260df2005f7a724630c7ebcfd4c3e5603f8c55ad60b1ab4e0a0091c6a"
 
 
 def digest(path):
@@ -24,17 +25,17 @@ def read(path):
 def archive():
     manifest = DATA / "SHA256SUMS"
     if digest(manifest) != INDEX:
-        raise ValueError("Expected the v1.0.0 dataset manifest")
+        raise ValueError("Expected the v1.2.0 dataset manifest")
     checks = dict(line.split("  ")[::-1] for line in read(manifest).splitlines())
 
     def checked(name):
         path = DATA / name
         if digest(path) != checks[name]:
             raise ValueError(f"Dataset checksum mismatch for {name}")
-        return read(path)
+        return path
 
     def project(name, keys):
-        records = map(json.loads, checked(name + "/train.jsonl").splitlines())
+        records = map(json.loads, read(checked(name + "/train.jsonl")).splitlines())
         return [[row[key] for key in keys] for row in records]
 
     data = {
@@ -42,8 +43,23 @@ def archive():
             "items", ("item_id", "date", "record_type", "position", "topics")
         ),
         "links": project("references", ("source_id", "target_id", "occurrences")),
-        "topics": list(json.loads(checked("topics.json"))),
+        "topics": list(json.loads(read(checked("topics.json")))),
     }
+    catalog = {row[0]: row for row in data["items"]}
+    for row in data["items"]:
+        row.append([])
+    with gzip.open(
+        checked("matches/train.csv.gz"), "rt", encoding="utf-8", newline=""
+    ) as stream:
+        for match in csv.DictReader(stream):
+            item = catalog[match["item_id"]]
+            tag = match["topic"]
+            if tag not in data["topics"] or (tag in item[4]) != (
+                match["matched_in"] in {"heading", "both"}
+            ):
+                raise ValueError("Topic provenance mismatch")
+            if match["matched_in"] in {"body", "both"}:
+                item[5].append(tag)
     compressed = io.BytesIO()
     with gzip.GzipFile(fileobj=compressed, mode="wb", compresslevel=6, mtime=0) as f:
         f.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())

@@ -4,7 +4,8 @@ const narrow = matchMedia('(max-width: 780px)')
 const drawer = node('dialog','drawer')
 drawer.setAttribute('aria-label','Browse topics')
 document.body.append(drawer)
-const controls = ['query','year','body','scope','order']
+const controls = ['query','year','through','body','scope','order']
+let field = 'any', searchedTags = new Set()
 let all = [], filtered = [], current, added = new Set(), topic = '', shown = 0
 let alphabetical = false
 let listTop = 0, stepsToList = 0
@@ -55,7 +56,8 @@ function highlightTopic() {
 function chooseTopic(name) {
   drawer.close()
   topic = name
-  for (const id of ['query','year','body','scope']) get(id).value = ''
+  for (const id of ['query','year','through','body','scope']) get(id).value = ''
+  field = 'any'
   get('expand').checked = false
   refresh()
   if (narrow.matches) get('open-topics').focus({preventScroll:true})
@@ -65,7 +67,8 @@ function makeState() {
   if (get('results').clientHeight) listTop = get('results').scrollTop
   return {
     ...Object.fromEntries(controls.map(id=>[id,get(id).value])),
-    expand:get('expand').checked,topic,shown,
+    expand:get('expand').checked,topic,field,shown,
+    showTopics:!!get('record').querySelector('.more-tags[open]'),
     top:listTop,readingTop:get('reading').scrollTop,pageTop:window.scrollY,
     stepsToList,originId,visit,
     detail:get('workspace').classList.contains('detail')
@@ -100,8 +103,8 @@ function restore(event) {
   for (const modal of document.querySelectorAll('dialog[open]')) modal.close()
   const wasReading = get('workspace').classList.contains('detail')
   if (event && visit) {
-    const {top,readingTop,pageTop} = makeState()
-    positions.set(visit,{top,readingTop,pageTop})
+    const {top,readingTop,pageTop,showTopics} = makeState()
+    positions.set(visit,{top,readingTop,pageTop,showTopics})
     if (positions.size>history.length) positions.delete(positions.keys().next().value)
   }
   // Back to results consumes the initial list entry. Apply the latest list
@@ -111,12 +114,18 @@ function restore(event) {
   const saved = history.state
   visit = saved?.visit || nextVisit()
   const previous = saved && {...saved,...positions.get(visit)}
-  const state = destination ? {...destination,pageTop:previous?.pageTop ?? 0} : previous
+  let state = destination ? {...destination,pageTop:previous?.pageTop ?? 0} : previous
   positions.delete(visit)
   let row
   try { row = catalog.get(decodeURIComponent(location.hash.slice(1))) } catch { /* Invalid fragment. */ }
+  if (!state && !row && location.hash.startsWith('#find?')) {
+    const params = new URLSearchParams(location.hash.slice(6))
+    const name = params.get('topic')
+    if (topics.has(name)) state = {topic:name,year:params.get('from'),through:params.get('to')}
+  }
   if (destination) row = catalog.get(destination.originId)
   topic = state?.topic ?? (row?'':'Europa')
+  field = state?.field ?? 'any'
   for(const key of controls) get(key).value = state?.[key] ?? (key==='order'?'linked':'')
   get('expand').checked = state?.expand ?? false
   refresh(row,state)
@@ -163,6 +172,24 @@ function renderResults(limit=0,top=0) {
   results.scrollTop = top
 }
 
+function locationOf(row,tag) {
+  const heading = row.heading.includes(tag), body = row.body.includes(tag)
+  return heading && body ? 'both' : heading ? 'heading' : body ? 'body' : ''
+}
+function matchLocation(row) {
+  const heading = row.heading.some(t=>searchedTags.has(t))
+  const body = row.body.some(t=>searchedTags.has(t))
+  return heading && body ? 'both' : heading ? 'heading' : body ? 'body' : ''
+}
+function updateRange(year) {
+  const end = get('through')
+  get('end-year').hidden = !year || +year===years.at(-1)
+  if (!year || +end.value<=+year) end.value=''
+  for (const option of end.options) {
+    if (option.value) option.disabled = +option.value<=+year
+  }
+  return end.value
+}
 function refresh(preferred,state) {
   get('workspace').classList.remove('detail')
   stepsToList = state?.stepsToList ?? 0
@@ -170,11 +197,32 @@ function refresh(preferred,state) {
   const raw = get('query').value.trim()
   const query = normalize(raw)
   const scope = get('scope').value, body = get('body').value, year = get('year').value
+  const through = updateRange(year)
+  const inRange = r=>!year || (r.year>=+year && r.year<=+(through||year))
   const allowed = r=>(!body || r.kind===body) &&
     (!scope || (scope==='linked'?r.refs.size:r[scope]))
   const dateQuery = /^\d{4}(?:-\d{0,2}(?:-\d{0,2})?)?$/.test(query)
-  const direct = (topics.get(topic) || all).filter(r=>allowed(r) &&
-    (dateQuery ? r.date.startsWith(query) : r.search.includes(query)))
+  searchedTags = new Set(topic?[topic]:query?[...topics.keys()].filter(t=>normalize(t).includes(query)):[])
+  if (!searchedTags.size) field='any'
+  get('fields').hidden = !searchedTags.size
+  const totals = {any:0,heading:0,body:0}
+  const direct = (topics.get(topic) || all).filter(r=>{
+    if (!allowed(r)) return false
+    if (!searchedTags.size) return dateQuery ? r.date.startsWith(query) : r.search.includes(query)
+    const where = matchLocation(r)
+    if (!where) return false
+    if (inRange(r)) {
+      totals.any++
+      if (where!=='body') totals.heading++
+      if (where!=='heading') totals.body++
+    }
+    return field==='any' || where==='both' || where===field
+  })
+  for(const tab of get('fields').children) {
+    const key = tab.dataset.field
+    tab.setAttribute('aria-pressed',String(field===key))
+    tab.querySelector('span').textContent=count(totals[key])
+  }
   const selected = new Set(direct)
   added.clear()
   if (query || topic) for (const row of direct) {
@@ -184,22 +232,27 @@ function refresh(preferred,state) {
     }
   }
   const include = get('expand')
-  include.disabled = !added.size && !include.checked
+  const extra = Array.from(added,id=>catalog.get(id))
+  const visibleExtra = extra.filter(inRange).length
+  include.disabled = !visibleExtra && !include.checked
   get('coverage').querySelector('span').textContent = scope || include.checked || !topic && !query
     ? 'Few references after 1976' : 'Sparse topic tags in 1992–95'
-  const hits = include.checked ? direct.concat(Array.from(added,id=>catalog.get(id))) : direct
-  get('extra').textContent = '+'+count(added.size)
-  get('term').textContent = topic || (raw?'“'+raw+'”':'All agenda items')
+  const hits = include.checked ? direct.concat(extra) : direct
+  get('extra').textContent = '+'+count(visibleExtra)
+  const resolved = searchedTags.size===1 ? [...searchedTags][0] : ''
+  get('term').textContent = resolved || (raw?'“'+raw+'”':'All agenda items')
   get('term').title = get('term').textContent
-  get('summary').textContent = label(hits.length,'item')+' by year'
-  drawYears(hits,added,year)
+  get('summary').textContent = label(hits.length,'item')+(year?' across all years':' by year')
+  drawYears(hits,added,year,through)
   highlightTopic()
-  filtered = hits.filter(r=>!year || r.year===+year).sort(sorts[get('order').value])
+  filtered = hits.filter(inRange).sort(sorts[get('order').value])
   get('matches').textContent = label(filtered.length,'agenda item')
   get('export').disabled = !filtered.length
-  for(const id of ['body','scope','year']) get(id).parentNode.classList.toggle('active',!!get(id).value)
+  for(const id of ['body','scope','year','through']) get(id).parentNode.classList.toggle('active',!!get(id).value)
   renderResults(state?.shown,state?.top)
   read(preferred || filtered[0])
+  const more = get('record').querySelector('.more-tags')
+  if (more && state?.showTopics) more.open = true
   if (!originId && current) originId = current.id
   listTop = get('results').scrollTop
   if (preferred && (state?.detail ?? true)) get('workspace').classList.add('detail')
@@ -209,8 +262,13 @@ function refresh(preferred,state) {
 }
 
 function download() {
-  const rows = [['date','match','topics','type','position','item_id','source_url']]
-  for(const r of filtered) rows.push([r.date,added.has(r.id)?'cited':'direct',r.tags.join(' | '),r.kind,r.position,r.id,itemUrl(r)])
+  const rows = [['date','match','topics','type','position','item_id','source_url','heading_topics','body_topics','matched_topics','matched_in']]
+  for(const r of filtered) {
+    const cited = added.has(r.id)
+    const matches = cited ? [] : r.tags.filter(t=>searchedTags.has(t))
+    rows.push([r.date,cited?'cited':'direct',r.tags.join(' | '),r.kind,r.position,r.id,itemUrl(r),
+      r.heading.join(' | '),r.body.join(' | '),matches.join(' | '),cited?'':matchLocation(r)])
+  }
   const quote = value=>'"'+String(value).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"'
   const csv = rows.map(row=>row.map(quote).join(',')).join('\r\n')
   const a = node('a')
@@ -222,8 +280,15 @@ function download() {
 
 function configure() {
   history.scrollRestoration = 'manual'
-  for (const y of years) get('year').add(new Option(y,y))
-  for (const id of ['year','body','scope','expand']) get(id).onchange = ()=>refresh()
+  for (const y of years) {
+    get('year').add(new Option(y,y))
+    get('through').add(new Option('To '+y,y))
+  }
+  for (const id of ['year','through','body','scope','expand']) get(id).onchange = ()=>refresh()
+  for (const tab of get('fields').children) tab.onclick=()=>{
+    field=tab.dataset.field
+    refresh()
+  }
   get('order').onchange = ()=>{
     filtered.sort(sorts[get('order').value])
     renderResults(shown)
@@ -231,6 +296,7 @@ function configure() {
   }
   get('query').oninput = ()=>{
     topic = ''
+    field = 'any'
     refresh()
   }
   get('export').onclick = download
@@ -286,9 +352,10 @@ async function start() {
   const data = await new Response(stream).json()
   get('archive').remove()
   for (const t of data.topics) topics.set(t,[])
-  for (const [id,date,kind,position,tags] of data.items) {
-    const item = {id,date,kind,position,tags,year:+date.slice(0,4),meeting:id.split('#')[0],
-      search:normalize([...tags,date,id].join(' ')),refs:new Map()}
+  for (const [id,date,kind,position,heading,body] of data.items) {
+    const tags=[...new Set([...heading,...body])]
+    const item = {id,date,kind,position,tags,heading,body,year:+date.slice(0,4),meeting:id.split('#')[0],
+      search:normalize([date,id].join(' ')),refs:new Map()}
     catalog.set(id,item)
     for (const t of tags) topics.get(t).push(item)
   }
