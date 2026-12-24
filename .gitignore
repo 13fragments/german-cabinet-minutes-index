@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+data/
+preview/
+private/
+review.csv
+approvals.csv
+export.zip
+results.json
+*.xml

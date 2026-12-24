@@ -1,0 +1,13 @@
+split,group,method,queries,recall_at_10,mrr_at_10
+development,all,recent,1590,0.109395,0.048169
+development,all,topics_then_recent,1590,0.282755,0.188505
+development,generic,recent,112,0.203869,0.084357
+development,generic,topics_then_recent,112,0.203869,0.084357
+development,other,recent,1478,0.102236,0.045427
+development,other,topics_then_recent,1478,0.288733,0.196397
+test,all,recent,6358,0.180451,0.078149
+test,all,topics_then_recent,6358,0.334167,0.230402
+test,generic,recent,154,0.20882,0.087801
+test,generic,topics_then_recent,154,0.20882,0.087801
+test,other,recent,6204,0.179747,0.077909
+test,other,topics_then_recent,6204,0.337278,0.233941

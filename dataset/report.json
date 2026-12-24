@@ -1,0 +1,144 @@
+{
+  "archive_sha256": "92ff566510c1d5c9ea37532cca0c06106de120d9b14810cd7d5c69b49055e377",
+  "baseline": [
+    {
+      "group": "all",
+      "method": "recent",
+      "mrr_at_10": 0.048169,
+      "queries": 1590,
+      "recall_at_10": 0.109395,
+      "split": "development"
+    },
+    {
+      "group": "all",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.188505,
+      "queries": 1590,
+      "recall_at_10": 0.282755,
+      "split": "development"
+    },
+    {
+      "group": "generic",
+      "method": "recent",
+      "mrr_at_10": 0.084357,
+      "queries": 112,
+      "recall_at_10": 0.203869,
+      "split": "development"
+    },
+    {
+      "group": "generic",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.084357,
+      "queries": 112,
+      "recall_at_10": 0.203869,
+      "split": "development"
+    },
+    {
+      "group": "other",
+      "method": "recent",
+      "mrr_at_10": 0.045427,
+      "queries": 1478,
+      "recall_at_10": 0.102236,
+      "split": "development"
+    },
+    {
+      "group": "other",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.196397,
+      "queries": 1478,
+      "recall_at_10": 0.288733,
+      "split": "development"
+    },
+    {
+      "group": "all",
+      "method": "recent",
+      "mrr_at_10": 0.078149,
+      "queries": 6358,
+      "recall_at_10": 0.180451,
+      "split": "test"
+    },
+    {
+      "group": "all",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.230402,
+      "queries": 6358,
+      "recall_at_10": 0.334167,
+      "split": "test"
+    },
+    {
+      "group": "generic",
+      "method": "recent",
+      "mrr_at_10": 0.087801,
+      "queries": 154,
+      "recall_at_10": 0.20882,
+      "split": "test"
+    },
+    {
+      "group": "generic",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.087801,
+      "queries": 154,
+      "recall_at_10": 0.20882,
+      "split": "test"
+    },
+    {
+      "group": "other",
+      "method": "recent",
+      "mrr_at_10": 0.077909,
+      "queries": 6204,
+      "recall_at_10": 0.179747,
+      "split": "test"
+    },
+    {
+      "group": "other",
+      "method": "topics_then_recent",
+      "mrr_at_10": 0.233941,
+      "queries": 6204,
+      "recall_at_10": 0.337278,
+      "split": "test"
+    }
+  ],
+  "build": {
+    "git_head": "c78048fd447886a76dca718413f2c40cdcc6dc83",
+    "pyarrow": "27.0.0",
+    "scripts": {
+      "build_corpus.py": "845dc22e429aa7d13d84a076f29b5057008909d9fce88915d8184ed341d5c177",
+      "docs/index-card.md": "37bda54f8ee7f6feac94771767d08051dbb258b3ffc32364ea81e9fa59d11fb5",
+      "docs/release-card.md": "d088a4ddafc8089632183a4d6fee215a711185903b7b000b695a045193eed1d5",
+      "docs/retrieval.md": "cefeb3d0688b2033cd1e7839405a8b99f02677552145de77b1789dbb96ec6f81",
+      "docs/space-card.md": "da9f80a328ec780b2054d270c98a566352dc88806223b03389a082dafb88fa3c",
+      "evaluate.py": "375e911eb5a9fba2807dd59d9bf9cd6e68afb2651020e76c0502222ed9d0b67a",
+      "explorer/explorer.js": "7cbf558237208cd77cd0cdf006ff1ca3e2d97bd934b9285fa5e82413e4f297ce",
+      "explorer/index.html": "ee60a8cef4a98b631f5b0a11c2bb139b016e4714ee923b5f48b3d30519515939",
+      "explorer/style.css": "6ff1b68432b7953735c24e682f5dcb8dc04bdaf87234af98200ef0edac478286",
+      "prepare_index.py": "342b61bf319688032f31273a0b7ea47323061702d927bcf9f4ab3ddff2427d1e",
+      "prepare_release.py": "c07432ba00d41a9f9d82d58c178c14da712bc08c26573d117715ff9a1e376c3b",
+      "src/cabinet_minutes.py": "e2078898155456a4748f0dff0df453492196c9e6d1a1dc315e3ffb3833e2b7f1",
+      "src/dataset.py": "94dfd56a2980577b066d9597f56fa81d712eb160530758be1c05eb79d8edeeaa",
+      "src/screening.py": "b9d9a42c669fead22ec2d8e85ea1ab45ff4bfa56c9e8c7f72682e1d846148b75",
+      "topics.json": "098fcc6dc9384a60dca074ad6cfe68a3c3610f008dea1a60f84561a15209c10e"
+    }
+  },
+  "contains_archival_text": false,
+  "evaluator_sha256": "375e911eb5a9fba2807dd59d9bf9cd6e68afb2651020e76c0502222ed9d0b67a",
+  "excluded_meetings": 189,
+  "first_date": "1949-09-20",
+  "first_query": "1949-09-23",
+  "generic_queries": 266,
+  "items_after_1976": 6669,
+  "last_date": "1995-12-18",
+  "last_development_date": "1951-12-18",
+  "last_query": "1976-12-22",
+  "links_from_1977_on": 1,
+  "meetings": 2409,
+  "protocol": 2,
+  "rows": {
+    "items": 21561,
+    "qrels": 11540,
+    "queries": 7948,
+    "references": 24504
+  },
+  "selection": "Structural index",
+  "tagged_items": 8316,
+  "topic_count": 42
+}

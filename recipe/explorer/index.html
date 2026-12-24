@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet minutes · Federal Republic of Germany</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><div class="wrap masthead">
+  <div class="brand"><svg viewBox="0 0 42 39" width="38" height="36" aria-hidden="true"><path d="M1 1h9v37H1zm13 0h9v37h-9zm12 2 9-2 7 35-9 2z" fill="#e69c6a"/><path d="M3 9h5m8 0h5m8 1 5-1" stroke="#153832" stroke-width="2"/></svg><span>13fragments <i>/</i> Archives</span></div>
+  <div class="tools"><span class="preview" id="mode"></span><button id="about">About the edition</button></div>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1 lang="de">Kabinettsprotokolle</h1><p>German federal cabinet and committee minutes <span>1949–1995</span></p></div>
+  <p id="guide" hidden>Search policy tags, dates, or IDs. Open the original at the <a href="https://kabinettsprotokolle.bundesarchiv.de/" target="_blank" rel="noopener">Bundesarchiv ↗</a> to read the text. Retrieval queries cover 1949–1976.</p>
+  <div id="status" role="status">Opening the offline edition…</div>
+  <section id="workspace" hidden>
+    <div class="filters">
+      <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></svg><input id="query" type="search" value="Schuman" aria-label="Search headings and minutes" placeholder="Search in German"></label>
+      <label><span id="scope-label">Search in</span><select id="scope"><option value="title">Headings</option><option value="text">Minutes</option><option value="notes">Notes</option><option value="people">Officials</option></select></label>
+      <label><span>Meeting</span><select id="body"><option value="">All bodies</option><option value="minute">Cabinet</option><option value="committee">Committee</option></select></label>
+      <label><span>Year</span><select id="year"><option value="">All years</option></select></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="options">
+      <div class="examples"><span>Explore</span><button>Schuman</button><button>Lastenausgleich</button><button>NATO</button><button>Rentenreform</button></div>
+      <div class="expand"><label><input type="checkbox" id="expand"> Include cited items <span id="extra"></span></label>
+      <button id="export" title="Save the current result list with citations">Download CSV ↓</button></div>
+    </div>
+    <div id="years" aria-label="Matches per year before the year filter"></div>
+    <div class="desk">
+      <aside>
+        <div class="section"><span id="matches" aria-live="polite"></span><button id="sort">Oldest first ↓</button></div>
+        <div id="results"></div>
+      </aside>
+      <article id="reading" aria-label="Selected agenda item" tabindex="-1"></article>
+    </div>
+  </section>
+  <footer><span>Independent preparation by 13fragments</span><a href="https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index" target="_blank" rel="noopener">Dataset and benchmark ↗</a><a href="https://kabinettsprotokolle.bundesarchiv.de/" target="_blank" rel="noopener">Source edition · Bundesarchiv ↗</a></footer>
+</main>
+<dialog id="directory"><form method="dialog"><button>Close ×</button></form>
+<h2>Policy tags</h2>
+<p id="tag-coverage"></p>
+<div id="tag-list"></div>
+</dialog>
+<dialog id="info"><form method="dialog"><button>Close ×</button></form>
+<h2>About this edition</h2>
+<p id="coverage"></p>
+<p>13fragments prepared this independent derivative of the Bundesarchiv online edition. The Bundesarchiv is preparing its own official publication separately.</p>
+<p>Use “Include cited items” to add items one step away from a match. The chart counts items under the current search and meeting filter before you select a year. Rust bars mark additional cited items. Download the result list with source URLs as CSV.</p>
+<p>Arrows follow explicit references. A reference can point forward or backward in time. It does not imply agreement or influence. The earlier years have much richer editorial commentary. Missing links after 1976 say little about continuity of policy.</p>
+<p id="limitations">Machine screening withholds some meetings, headings, passages and notes. A bracketed ellipsis marks an omission. Listed officials are ministers and chancellors in the attendance lists. The retrieval benchmark covers 1949–1976 only.</p>
+<p lang="de">Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: <a href="https://kabinettsprotokolle.bundesarchiv.de/">https://kabinettsprotokolle.bundesarchiv.de/</a>, Stand des Datenexports: 23.12.2026.</p>
+</dialog>
+<script id="archive" type="application/octet-stream">{{DATA}}</script>
+<script>{{JS}}</script>
+</body></html>
