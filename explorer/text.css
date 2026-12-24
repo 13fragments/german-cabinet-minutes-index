@@ -1,0 +1,44 @@
+.search {max-width:620px;padding-left:4px;gap:8px}
+.modes {display:flex;flex:none;gap:2px;align-items:center;font-size:13px;font-weight:600}
+.modes button {padding:8px 11px;white-space:nowrap;line-height:1.3;border-radius:4px}
+.modes button[aria-pressed=true] {background:var(--blue);color:white}
+#status {display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.read-text,.jump {margin-top:13px;font-size:14px;font-weight:580;color:var(--blue)}
+.read-text:hover,.jump:hover {text-decoration:underline}
+.minutes #topics,.minutes #open-topics {display:none!important}
+.minutes .desk {grid-template-columns:minmax(350px,37%) minmax(0,1fr)}
+.minutes .record-head {padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.minutes #record {max-width:835px;margin:auto}
+.minutes .connection {overflow-wrap:anywhere}
+.minutes #term {overflow-wrap:anywhere}
+.minutes #reading {scrollbar-gutter:stable}
+.transcript {margin:20px 0 34px;overflow-wrap:anywhere}
+.transcript h3 {font-size:clamp(20px,1.55vw,26px);font-weight:620;line-height:1.26;text-wrap:pretty;letter-spacing:-.02em}
+.prose {white-space:pre-wrap;font:18px/1.65 Georgia,'Times New Roman',serif;color:#1b2025;margin-top:18px;hyphens:auto}
+.edition-note {margin:12px 0;font-size:14px;color:var(--slate)}
+.item-heading,.excerpt {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}
+.item-heading {font-size:15px;line-height:1.32;font-weight:585;margin-top:5px}
+.excerpt {font-size:14px;line-height:1.45;color:#49525f;margin-top:4px}
+mark {background:#ffe287;color:inherit}
+.minutes .item-line time {font:12px var(--mono);letter-spacing:-.035em}
+.minutes .match-source {font-size:10px}
+.minutes .section {min-width:0}
+@media(min-width:781px) and (max-width:1020px) {
+  header {gap:16px}
+  .search>svg,.search kbd {display:none}
+  .modes button {padding-inline:7px}
+}
+@media(max-width:780px) {
+  .modes {font-size:12px}
+  .modes button {padding:7px 9px}
+  .search {gap:6px}
+  .search input {width:0}
+  .search>svg {display:none}
+  .transcript h3 {font-size:21px}
+  .prose {font-size:17px}
+  .minutes .intro {display:flex}
+  .minutes .title {min-width:0}
+  .minutes .title #term {max-width:100%}
+  .minutes .result {gap:6px}
+  .minutes #reading {scrollbar-gutter:auto}
+}

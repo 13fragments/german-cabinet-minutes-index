@@ -1,4 +1,5 @@
-const catalog = new Map(), topics = new Map()
+let catalog = new Map()
+const topics = new Map()
 const compact = matchMedia('(max-width: 1020px)')
 const narrow = matchMedia('(max-width: 780px)')
 const drawer = node('dialog','drawer')
@@ -60,7 +61,7 @@ function chooseTopic(name) {
   field = 'any'
   get('expand').checked = false
   refresh()
-  if (narrow.matches) get('open-topics').focus({preventScroll:true})
+  if (narrow.matches && !textMode) get('open-topics').focus({preventScroll:true})
 }
 function makeState() {
   // A hidden mobile list reports zero scrollTop even after the reader scrolled.
@@ -70,11 +71,12 @@ function makeState() {
     expand:get('expand').checked,topic,field,shown,
     showTopics:!!get('record').querySelector('.more-tags[open]'),
     top:listTop,readingTop:get('reading').scrollTop,pageTop:window.scrollY,
-    stepsToList,originId,visit,
+    stepsToList,originId,visit,selectedId:current?.id,
     detail:get('workspace').classList.contains('detail')
   }
 }
 function address() {
+  if(textMode)return textAddress()
   return current?'#'+encodeURIComponent(current.id):'#'
 }
 function remember() {
@@ -116,8 +118,21 @@ function restore(event) {
   const previous = saved && {...saved,...positions.get(visit)}
   let state = destination ? {...destination,pageTop:previous?.pageTop ?? 0} : previous
   positions.delete(visit)
+  const text=location.hash.startsWith('#text?')
+  if(text && !textCatalog){openEdition();return}
+  activeLoad++
+  get('status').hidden=true
+  get('workspace').hidden=false
+  get('query').disabled=false
+  changeMode(text)
   let row
-  try { row = catalog.get(decodeURIComponent(location.hash.slice(1))) } catch { /* Invalid fragment. */ }
+  if(text){
+    const params=new URLSearchParams(location.hash.slice(6))
+    state??=textState(params)
+    row=catalog.get(state.selectedId || params.get('id'))
+  } else {
+    try { row = catalog.get(decodeURIComponent(location.hash.slice(1))) } catch { /* Invalid fragment. */ }
+  }
   if (!state && !row && location.hash.startsWith('#find?')) {
     const params = new URLSearchParams(location.hash.slice(6))
     const name = params.get('topic')
@@ -177,6 +192,7 @@ function locationOf(row,tag) {
   return heading && body ? 'both' : heading ? 'heading' : body ? 'body' : ''
 }
 function matchLocation(row) {
+  if(textMode)return textLocation(row)
   const heading = row.heading.some(t=>searchedTags.has(t))
   const body = row.body.some(t=>searchedTags.has(t))
   return heading && body ? 'both' : heading ? 'heading' : body ? 'body' : ''
@@ -194,7 +210,7 @@ function refresh(preferred,state) {
   get('workspace').classList.remove('detail')
   stepsToList = state?.stepsToList ?? 0
   originId = state?.originId || ''
-  const raw = get('query').value.trim()
+  const raw = textMode?get('query').value:get('query').value.trim()
   const query = normalize(raw)
   const scope = get('scope').value, body = get('body').value, year = get('year').value
   const through = updateRange(year)
@@ -202,13 +218,16 @@ function refresh(preferred,state) {
   const allowed = r=>(!body || r.kind===body) &&
     (!scope || (scope==='linked'?r.refs.size:r[scope]))
   const dateQuery = /^\d{4}(?:-\d{0,2}(?:-\d{0,2})?)?$/.test(query)
-  searchedTags = new Set(topic?[topic]:query?[...topics.keys()].filter(t=>normalize(t).includes(query)):[])
-  if (!searchedTags.size) field='any'
-  get('fields').hidden = !searchedTags.size
+  term=textMode?raw:''
+  foldedQuery=term.toLowerCase()
+  searchedTags = new Set(textMode?[]:topic?[topic]:query?[...topics.keys()].filter(t=>normalize(t).includes(query)):[])
+  if (!searchedTags.size && !term) field='any'
+  get('fields').hidden = !searchedTags.size && !term
   const totals = {any:0,heading:0,body:0}
   const direct = (topics.get(topic) || all).filter(r=>{
     if (!allowed(r)) return false
-    if (!searchedTags.size) return dateQuery ? r.date.startsWith(query) : r.search.includes(query)
+    if(textMode && !term)return true
+    if(!textMode && !searchedTags.size) return dateQuery ? r.date.startsWith(query) : r.search.includes(query)
     const where = matchLocation(r)
     if (!where) return false
     if (inRange(r)) {
@@ -235,12 +254,12 @@ function refresh(preferred,state) {
   const extra = Array.from(added,id=>catalog.get(id))
   const visibleExtra = extra.filter(inRange).length
   include.disabled = !visibleExtra && !include.checked
-  get('coverage').querySelector('span').textContent = scope || include.checked || !topic && !query
+  get('coverage').querySelector('span').textContent = textMode?'About this text':scope || include.checked || !topic && !query
     ? 'Few references after 1976' : 'Sparse topic tags in 1992–95'
   const hits = include.checked ? direct.concat(extra) : direct
   get('extra').textContent = '+'+count(visibleExtra)
   const resolved = searchedTags.size===1 ? [...searchedTags][0] : ''
-  get('term').textContent = resolved || (raw?'“'+raw+'”':'All agenda items')
+  get('term').textContent = resolved || (raw?'“'+raw+'”':textMode?'Cabinet minutes':'All agenda items')
   get('term').title = get('term').textContent
   get('summary').textContent = label(hits.length,'item')+(year?' across all years':' by year')
   drawYears(hits,added,year,through)
@@ -263,8 +282,14 @@ function refresh(preferred,state) {
 
 function download() {
   const rows = [['date','match','topics','type','position','item_id','source_url','heading_topics','body_topics','matched_topics','matched_in']]
+  if(textMode) rows[0]=['date','match','type','position','item_id','source_url','heading','status','matched_in']
   for(const r of filtered) {
     const cited = added.has(r.id)
+    if(textMode){
+      rows.push([r.date,cited?'cited':'direct',r.kind,r.position,r.id,itemUrl(r),
+        (r.title||'').replaceAll('\n',' '),r.status,cited?'':textLocation(r)])
+      continue
+    }
     const matches = cited ? [] : r.tags.filter(t=>searchedTags.has(t))
     rows.push([r.date,cited?'cited':'direct',r.tags.join(' | '),r.kind,r.position,r.id,itemUrl(r),
       r.heading.join(' | '),r.body.join(' | '),matches.join(' | '),cited?'':matchLocation(r)])
@@ -359,8 +384,13 @@ async function start() {
     catalog.set(id,item)
     for (const t of tags) topics.get(t).push(item)
   }
-  for(const [a,b,n] of data.links) {
-    const source = catalog.get(a), target = catalog.get(b)
+  connect(catalog,data.links)
+  all = Array.from(catalog.values())
+  configure()
+}
+function connect(map,links) {
+  for(const [a,b,n] of links) {
+    const source = map.get(a), target = map.get(b)
     if (!source.refs.has(b)) source.refs.set(b,{})
     if (!target.refs.has(a)) target.refs.set(a,{})
     source.refs.get(b).out = n
@@ -368,8 +398,6 @@ async function start() {
     source.citing = true
     target.cited = true
   }
-  all = Array.from(catalog.values())
-  configure()
 }
 start().catch(e=>{
   get('status').hidden=false

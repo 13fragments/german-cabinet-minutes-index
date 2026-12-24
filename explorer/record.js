@@ -40,14 +40,16 @@ function result(row,added) {
   date.dateTime = row.date
   line.append(date)
   if (added) line.append(node('span','added-label','Cited'))
-  else if (searchedTags.size) line.append(node('span','match-source',matchLocation(row)))
+  else if (searchedTags.size || term) line.append(node('span','match-source',matchLocation(row)))
   const info = node('span','item-info',bodyName(row)+' · '+itemName(row))
   const other = searchedTags.size>1 && !added
     ? row.tags.filter(t=>searchedTags.has(t))
     : row.tags.filter(t=>!searchedTags.has(t))
   if (other.length) info.append(node('span','other',' · '+other.join(', ')))
   const title = node('span','item-name')
-  title.append(line,info)
+  title.append(line)
+  if(textMode)showTitle(title,row)
+  else title.append(info)
   const number = node('span','link-total',count(row.refs.size))
   number.prepend(icon('linked'))
   number.setAttribute('aria-label',label(row.refs.size,'linked item'))
@@ -81,7 +83,7 @@ function connections(row) {
     direction.prepend(icon(type==='mutual'?'both':relation.out?'arrow':'back'))
     const first = item.tags.slice(0,3).join(' · ')
     const rest = item.tags.length>3 ? ' +'+(item.tags.length-3) : ''
-    const text = node('span','ref-title',first+rest || bodyName(item))
+    const text = node('span','ref-title',textMode?item.title||bodyName(item):first+rest || bodyName(item))
     const itemText = ' · '+itemName(item)
     text.append(node('span','',itemText))
     entry.append(node('time','',shortDate(item)),text,direction)
@@ -114,7 +116,7 @@ function read(row) {
   }
   if (!filtered.includes(row)) {
     const note = node('div','outside','Linked item outside the results')
-    note.append(button('',()=>navigate(filtered[0],true),'First result'))
+    if(filtered.length)note.append(button('',()=>navigate(filtered[0],true),'First result'))
     pane.append(note)
   }
   const head = node('div','record-head')
@@ -134,6 +136,14 @@ function read(row) {
   actions.append(citeButton,original)
   head.append(identity,actions)
   pane.append(head)
+  if(textMode){
+    pane.append(transcript(row),connections(row))
+    return
+  }
+  const open=button('read-text',()=>switchSearch(true,row),'Read full text')
+  open.id='read-text'
+  open.append(icon('arrow'))
+  pane.append(open)
   if (!row.tags.length) pane.append(node('p','muted tags','No topic assigned'))
   const primary = row.tags.filter(t=>searchedTags.has(t))
   const secondary = node('details','more-tags')

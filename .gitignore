@@ -8,3 +8,4 @@ approvals.csv
 export.zip
 results.json
 *.xml
+/space/minutes-*.bin

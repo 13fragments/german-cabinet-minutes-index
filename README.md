@@ -1,14 +1,16 @@
-# German cabinet reference index
+# German cabinet minutes, 1949–1995
 
-[Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Get the dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) · [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.1/cabinet-index.html)
+[Search the text](https://13fragments-german-cabinet-minutes-index.static.hf.space/#text?q=Einigungsvertrag) · [Download the minutes](https://huggingface.co/datasets/13fragments/german-cabinet-minutes) · [Explore topics](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Read offline](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v2.0.0/cabinet-minutes.html)
 
-Follow 24,504 editorial references across 21,561 agenda items from 2,409 German federal cabinet and committee meetings. 13fragments prepared this independent index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its own official publication separately.
+13fragments prepared this independent text edition and reference index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its own official publication separately.
 
 > Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: https://kabinettsprotokolle.bundesarchiv.de/, Stand des Datenexports: 23.12.2026.
 
 ## Scope
 
-**The index covers 1949–1995. Retrieval queries cover 1949–1976.** Each entry gives a date, identifier, and agenda position, with citation links and policy tags where available. Read the original text at the Bundesarchiv. The index and explorer exclude archival headings, minutes, editorial notes, and participant lists.
+**Full text** covers 23,220 agenda items from 2,578 meetings in 1949–1995. The [text edition](edition/README.md) contains 21,548 agenda bodies with 3,509,681 words and 29,814 cross-meeting links. Read the [August 31, 1990 discussion of the Unification Treaty](https://13fragments-german-cabinet-minutes-index.static.hf.space/#text?id=d8a3fde2-c6f4-428c-9960-683959989e9f%23Kca6-3ac-42f). Some items contain only a source link. The edition excludes notes, enclosures, and selected sensitive cases and quotations.
+
+**Index** covers 21,561 items and 24,504 cross-meeting links from 2,409 meetings. The [reference dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) includes fixed topic matches and a heading benchmark. Retrieval queries cover 1949–1976 only. Join the two datasets on `item_id`.
 
 The explorer opens on *Europa*. Choose a year in the chart or select a range using the year menus. Select a dated row to see which discussions it cites and which cite it. The arcs follow date order, with equal space between items. Select **Bundesarchiv** to read the original minutes.
 
@@ -16,7 +18,8 @@ The explorer opens on *Europa*. Choose a year in the chart or select a range usi
 
 | Task | Start here | Requirements |
 |---|---|---|
-| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.1/cabinet-index.html) and open it locally | A current browser |
+| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v2.0.0/cabinet-minutes.html) and open it locally | A current browser |
+| Search a phrase | [Text table and CLI](edition/README.md) | Python 3.12 or later |
 | Analyze references | [Dataset card and example query](dataset/README.md) | Parquet or JSON Lines reader |
 | Check a topic | [42 matching rules](dataset/topics.json) | German words and stems |
 | Reproduce scores | [Evaluation protocol](dataset/retrieval.md) and [results](dataset/baseline.csv) | Python 3.12 or later |
@@ -47,7 +50,13 @@ Run `uv run procedure/explore.py --example` to find the July 1984 discussion of 
 
 ## Build the explorer
 
-Run `python3 explorer/build.py` from the repository root with Python 3.12 or later. Open `space/index.html` in a browser. The build verifies the v1.2.1 dataset in this checkout. The original source recipe still reproduces the first explorer.
+Download the [text dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes/tree/v1.0.0) into `data/edition`, including both compressed JSON Lines files. From the repository root, run the following command with Python 3.12 or later.
+
+```sh
+python3 explorer/build.py --minutes data/edition --offline data/cabinet-minutes.html
+```
+
+Open `data/cabinet-minutes.html` locally. The builder also writes the hosted files to `space/`. Serve that directory over HTTPS or localhost for on-demand loading. The browser checks each download before displaying the text. The build verifies both input tables and the v1.2.1 index manifest.
 
 The HTML embeds [Archivo and IBM Plex Mono](explorer/fonts/) from Fontsource packages `@fontsource-variable/archivo` 5.3.1 and `@fontsource/ibm-plex-mono` 5.3.2. Both fonts use the SIL Open Font License.
 
