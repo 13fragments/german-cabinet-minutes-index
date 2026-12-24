@@ -8,7 +8,7 @@ Follow 24,504 editorial references across 21,561 agenda items from 2,409 German 
 
 ## Scope
 
-**The index covers 1949–1995. Retrieval queries cover 1949–1976.** The index includes dates, identifiers, agenda positions, citation links, and policy tags. Read the original text at the Bundesarchiv. The repository excludes archival headings, minutes, editorial notes, and participant lists.
+**The index covers 1949–1995. Retrieval queries cover 1949–1976.** Each entry gives a date, identifier, and agenda position, with citation links and policy tags where available. Read the original text at the Bundesarchiv. The index and explorer exclude archival headings, minutes, editorial notes, and participant lists.
 
 The explorer opens on *Europa*, the most frequent tag. Choose a year in the chart to filter the list. Select a dated row to see which discussions it cites and which cite it. The arcs follow date order, with equal space between items. Select **Bundesarchiv** to read the original minutes.
 
@@ -38,6 +38,12 @@ The benchmark asks whether an item retrieves the earlier items cited by the edit
 The rules assign tags to 8,316 of 21,561 items. A missing tag can mean that the heading was unavailable or no rule matched. Only 72 of 1,043 items in 1992–1995 have tags. Use dates and source links to explore the gaps.
 
 The only cross-meeting link originating after 1976 points forward in 1978. Changes in editorial practice and screening limit comparisons across years. Use the [build report](dataset/report.json) for source and script digests.
+
+## Find procedural passages
+
+The separate [German cabinet procedures dataset](https://huggingface.co/datasets/13fragments/german-cabinet-procedures) contains 449 complete normalized agenda bodies and 214 marked excerpts. Join its coverage table to the index on `item_id`. The selection covers 3.1% of indexed items. It favors routine wording and gives no basis for estimating how often the cabinet adopted proposals.
+
+Run `uv run procedure/explore.py --example` to find the July 1984 discussion of the draft Bundesarchivgesetz. The [supplement guide](procedure/guide.md) explains the selection and how to repeat the build.
 
 ## Build the explorer
 
