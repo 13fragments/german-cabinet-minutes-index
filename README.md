@@ -1,6 +1,6 @@
 # German cabinet reference index
 
-[Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Get the dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) · [Download an offline copy](https://github.com/13fragments/german-cabinet-minutes-index/releases/tag/v1.0.0)
+[Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Get the dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) · [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.1.0/cabinet-index.html)
 
 Follow 24,504 editorial references across 21,561 agenda items from 2,409 German federal cabinet and committee meetings. 13fragments prepared this independent index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its own official publication separately.
 
@@ -10,11 +10,13 @@ Follow 24,504 editorial references across 21,561 agenda items from 2,409 German 
 
 **The index covers 1949–1995. Retrieval queries cover 1949–1976.** The index includes dates, identifiers, agenda positions, citation links, and policy tags. Read the original text at the Bundesarchiv. The repository excludes archival headings, minutes, editorial notes, and participant lists.
 
-Select *Schuman* in the explorer to find 21 tagged items. Turn on **Include cited items** to expand the list to 44. Follow a link to another meeting, select **Original** to read the record, or save the results as CSV.
+The explorer opens on *Europa*, the most frequent tag. Choose a year in the chart to filter the list. Select a dated row to see which discussions it cites and which cite it. The arcs follow date order, with equal space between items. Select **Bundesarchiv** to read the original minutes.
+
+Search for *Schuman* to find 21 tagged items. Turn on **Include cited items** to add 23 items and export all 44 as CSV.
 
 | Task | Start here | Requirements |
 |---|---|---|
-| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.0.0/cabinet-index.html) and open it locally | A current browser |
+| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.1.0/cabinet-index.html) and open it locally | A current browser |
 | Analyze references | [Dataset card and example query](dataset/README.md) | Parquet or JSON Lines reader |
 | Check a topic | [42 matching rules](dataset/topics.json) | German words and stems |
 | Reproduce scores | [Evaluation protocol](dataset/retrieval.md) and [results](dataset/baseline.csv) | Python 3.12 or later |
@@ -36,6 +38,12 @@ The benchmark asks whether an item retrieves the earlier items cited by the edit
 The rules assign tags to 8,316 of 21,561 items. A missing tag can mean that the heading was unavailable or no rule matched. Only 72 of 1,043 items in 1992–1995 have tags. Use dates and source links to explore the gaps.
 
 The only cross-meeting link originating after 1976 points forward in 1978. Changes in editorial practice and screening limit comparisons across years. Use the [build report](dataset/report.json) for source and script digests.
+
+## Build the explorer
+
+Run `python3 explorer/build.py` from the repository root with Python 3.12 or later. Open `space/index.html` in a browser. The build reads the [v1.0.0 dataset](https://github.com/13fragments/german-cabinet-minutes-index/releases/tag/v1.0.0) in this checkout and verifies its input checksums. The original source recipe still reproduces the first explorer.
+
+The HTML embeds [Archivo and IBM Plex Mono](explorer/fonts/) from Fontsource packages `@fontsource-variable/archivo` 5.3.1 and `@fontsource/ibm-plex-mono` 5.3.2. Both fonts use the SIL Open Font License.
 
 ## Rebuild with your own export
 

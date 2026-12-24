@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabinettsprotokolle · German cabinet minutes, 1949–1995</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></symbol>
+  <symbol id="chevron" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></symbol>
+  <symbol id="close" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></symbol>
+  <symbol id="linked" viewBox="0 0 20 20"><path d="M7.2 12.8 12.8 7.2M6.4 8.6l-2.7 2.7a3.55 3.55 0 0 0 5 5l2.7-2.7M8.6 6.4l2.7-2.7a3.55 3.55 0 0 1 5 5l-2.7 2.7"/></symbol>
+  <symbol id="tag" viewBox="0 0 20 20"><path d="M3 3h7l8 8-7 7-8-8Z"/><circle cx="7" cy="7" r="1"/></symbol>
+  <symbol id="back" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10H17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="both" viewBox="0 0 20 20"><path d="M2 10H18m-5-5 5 5-5 5M7 5l-5 5 5 5"/></symbol>
+  <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1"/><path d="M13 4V2H3v11h1"/></symbol>
+  <symbol id="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.4"/></symbol>
+  <symbol id="sort" viewBox="0 0 20 20"><path d="M2 5h10M2 10h7M2 15h4M15 4v12m-3-3 3 3 3-3"/></symbol>
+  <symbol id="list" viewBox="0 0 20 20"><path d="M3 4h14M3 10h14M3 16h14"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 50 48" class="mark" aria-hidden="true">
+      <path d="M1 10 8 7v32l-7 3zM11 7l7-3v32l-7 3zM21 4l7-3v32l-7 3zM31 6l7 3v32l-7-3zM41 9l7 3v32l-7-3z" fill="currentColor"/>
+    </svg>
+    <div><h1 lang="de">Kabinettsprotokolle</h1><p>German cabinet minutes <span>1949–1995</span></p></div>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+    <input id="query" type="search" autocomplete="off" placeholder="Search topics, dates or item IDs" aria-label="Search all topics, dates or item IDs" aria-keyshortcuts="/">
+    <kbd>/</kbd>
+  </label>
+  <nav>
+    <button id="about"><svg aria-hidden="true"><use href="#info"/></svg> About</button>
+    <a href="https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index" target="_blank" rel="noopener">Dataset <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
+</header>
+<div id="status" role="status">Opening the index…</div>
+<main id="workspace" hidden>
+  <aside id="topics" aria-label="Policy topics">
+    <div class="section">
+      <h2>Topics <span id="topic-count"></span></h2>
+      <button id="topic-order" title="Sort topics alphabetically">A–Z</button>
+      <button class="compact" id="close-topics" aria-label="Close topics"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="all-row"></div>
+    <div id="topic-list"></div>
+    <div class="imprint">An index by <strong>13fragments</strong></div>
+  </aside>
+  <div class="work">
+    <section class="summary" aria-label="Distribution by year">
+      <div class="intro">
+        <button id="open-topics" class="compact" aria-label="Browse topics"><svg><use href="#list"/></svg>Topics</button>
+        <div class="title"><h2 id="term"></h2><span id="summary"></span></div>
+        <label class="expand"><input type="checkbox" id="expand"> Include cited items <span id="extra"></span></label>
+      </div>
+      <div class="chart">
+        <div id="scale" aria-hidden="true"></div>
+        <div id="years" role="group" aria-label="Agenda items by year. Use the arrow keys to explore and Enter to filter."></div>
+        <output id="hint" hidden></output>
+      </div>
+    </section>
+    <section class="filters" aria-label="Filter results">
+      <label><select id="year" aria-label="Year"><option value="">All years</option></select><svg><use href="#chevron"/></svg></label>
+      <label><select id="body" aria-label="Meeting type"><option value="">All meetings</option><option value="minute">Cabinet</option><option value="committee">Committee</option></select><svg><use href="#chevron"/></svg></label>
+      <label><select id="scope" aria-label="References"><option value="">All links</option><option value="linked">Linked</option><option value="citing">Cites</option><option value="cited">Cited by</option></select><svg><use href="#chevron"/></svg></label>
+      <button id="reset" aria-label="Reset" title="Clear search, topic and filters"><svg aria-hidden="true"><use href="#close"/></svg><span>Reset</span></button>
+      <button id="coverage" aria-label="About topic and reference coverage"><svg aria-hidden="true"><use href="#info"/></svg><span></span></button>
+      <button id="export" aria-label="Export CSV" title="Download results as CSV"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Export CSV</span></button>
+    </section>
+    <div class="desk">
+      <section id="items" aria-label="Results">
+        <div class="section">
+          <h2 id="matches" aria-live="polite"></h2>
+          <label class="order"><svg><use href="#sort"/></svg><select id="order" aria-label="Sort agenda items"><option value="linked">Most linked</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
+        </div>
+        <div id="results"></div>
+      </section>
+      <article id="reading" aria-label="Selected agenda item" tabindex="-1">
+        <button id="to-list"><svg><use href="#back"/></svg> Back to results</button>
+        <div id="record"></div>
+      </article>
+    </div>
+  </div>
+</main>
+<dialog id="about-index" aria-labelledby="about-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <h2 id="about-title">About the index</h2>
+  <p>13fragments prepared this independent index of 2,409 German federal cabinet and committee meetings from the <a href="https://kabinettsprotokolle.bundesarchiv.de/" target="_blank" rel="noopener">Bundesarchiv online edition</a>. Follow the source link on an item to read the original minutes.</p>
+  <h3>Finding a discussion</h3>
+  <p>Search a German topic, a date such as 1963-01-25, or an item ID. The 42 topic rules match words in available headings. Only 8,316 of 21,561 items have tags. Untagged items can still be relevant.</p>
+  <p>Topic counts and small charts cover the entire index. Each small chart has its own scale. The main chart counts items under the current filters before you choose a year. Turn on “Include cited items” to add items one citation away. Orange segments show the additions.</p>
+  <h3>Reading the references</h3>
+  <p>The 24,504 references link items across meetings. An arc joins the open item (black point) to one other item. Points follow date order at equal spacing. Editors can link to earlier or later meetings. Mutual links count once in each item's list.</p>
+  <p>Editorial references are scarce after 1976. The retrieval benchmark covers 1949–1976 only. Just 72 of 1,043 items in 1992–1995 have a topic tag. Gaps in tags or links do not establish a change in policy activity.</p>
+  <p lang="de">Bundesarchiv (Hrsg.): Die Kabinettsprotokolle der Bundesregierung, URL: <a href="https://kabinettsprotokolle.bundesarchiv.de/">https://kabinettsprotokolle.bundesarchiv.de/</a>, Stand des Datenexports: 23.12.2026.</p>
+</dialog>
+<dialog id="citation" aria-labelledby="cite-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <h2 id="cite-title">Cite this item</h2><p id="details"></p>
+  <button id="copy-citation" class="primary">Copy citation</button>
+  <span id="copy-status" role="status"></span>
+</dialog>
+<script type="text/plain" id="font-licenses">{{LICENSES}}</script>
+<script id="archive" type="application/octet-stream">{{DATA}}</script>
+<script>{{JS}}</script>
+</body></html>
