@@ -17,7 +17,19 @@ async function run(){
   const page=await browser.newPage({offline:url.startsWith('file:'),viewport:{width:1440,height:875}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('request',req=>{if(req.url().startsWith('http')&&!req.url().startsWith(url.split('#')[0].replace(/index.html$/,'')))errors.push('unexpected external request')})
+  const origin=new URL(url).origin
+  page.on('request',req=>{
+    const target=new URL(req.url())
+    if(!['http:','https:'].includes(target.protocol)||target.origin===origin)return
+    // The hosted Space redirects its three binary files to the Hub CDN.
+    // Keep the offline check strict and never log signed URLs.
+    const previous=req.redirectedFrom()
+    const from=previous&&new URL(previous.url())
+    if(origin==='https://13fragments-german-cabinet-minutes-index.static.hf.space' &&
+      from?.origin===origin && /^\/minutes-[123]\.bin$/.test(from.pathname) &&
+      target.protocol==='https:' && target.hostname.endsWith('.cdn.hf.co'))return
+    errors.push('unexpected external request to '+target.hostname)
+  })
   const count=async n=>page.waitForFunction(n=>document.querySelector('#matches').textContent===n.toLocaleString('en-US')+' agenda item'+(n===1?'':'s'),n)
   const query=page.locator('#query')
   const go=async q=>{await query.fill(q);await count(hits(q).length)}
