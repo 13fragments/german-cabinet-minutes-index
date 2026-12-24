@@ -1,4 +1,4 @@
-"""Build the standalone Space from the v1.2.0 index and its topic matches."""
+"""Build the standalone Space from the v1.2.1 index and its topic matches."""
 
 import base64
 import csv
@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "dataset"
 SPACE = HERE.parent / "space"
-INDEX = "1830ed4260df2005f7a724630c7ebcfd4c3e5603f8c55ad60b1ab4e0a0091c6a"
+INDEX = "59b0137319e34b6005840308b1f2c1cbbc73f1e674d1fd2f8966eef051287bf6"
 
 
 def digest(path):
@@ -25,7 +25,7 @@ def read(path):
 def archive():
     manifest = DATA / "SHA256SUMS"
     if digest(manifest) != INDEX:
-        raise ValueError("Expected the v1.2.0 dataset manifest")
+        raise ValueError("Expected the v1.2.1 dataset manifest")
     checks = dict(line.split("  ")[::-1] for line in read(manifest).splitlines())
 
     def checked(name):

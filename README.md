@@ -1,6 +1,6 @@
 # German cabinet reference index
 
-[Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Get the dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) · [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.0/cabinet-index.html)
+[Open the explorer](https://huggingface.co/spaces/13fragments/german-cabinet-minutes-index) · [Get the dataset](https://huggingface.co/datasets/13fragments/german-cabinet-minutes-index) · [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.1/cabinet-index.html)
 
 Follow 24,504 editorial references across 21,561 agenda items from 2,409 German federal cabinet and committee meetings. 13fragments prepared this independent index from the [Bundesarchiv online edition](https://kabinettsprotokolle.bundesarchiv.de/). The Bundesarchiv is preparing its own official publication separately.
 
@@ -12,11 +12,11 @@ Follow 24,504 editorial references across 21,561 agenda items from 2,409 German 
 
 The explorer opens on *Europa*. Choose a year in the chart or select a range using the year menus. Select a dated row to see which discussions it cites and which cite it. The arcs follow date order, with equal space between items. Select **Bundesarchiv** to read the original minutes.
 
-[Explore German reunification in 1989–1991](https://13fragments-german-cabinet-minutes-index.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991). Compare the 5 matching headings with the 42 matching bodies. Four items match both. Export the 43 results as CSV or follow individual links. To repeat the original Schuman example, search for *Schuman*, select **Heading**, and turn on **Include cited items** to expand the list from 21 to 44.
+[Explore German reunification in 1989–1991](https://13fragments-german-cabinet-minutes-index.static.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991). Compare the 5 matching headings with the 42 matching bodies. Four items match both. Export the 43 results as CSV or follow individual links. To repeat the original Schuman example, search for *Schuman*, select **Heading**, and turn on **Include cited items** to expand the list from 21 to 44.
 
 | Task | Start here | Requirements |
 |---|---|---|
-| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.0/cabinet-index.html) and open it locally | A current browser |
+| Browse offline | [Download the explorer](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.1/cabinet-index.html) and open it locally | A current browser |
 | Analyze references | [Dataset card and example query](dataset/README.md) | Parquet or JSON Lines reader |
 | Check a topic | [42 matching rules](dataset/topics.json) | German words and stems |
 | Reproduce scores | [Evaluation protocol](dataset/retrieval.md) and [results](dataset/baseline.csv) | Python 3.12 or later |
@@ -47,7 +47,7 @@ Run `uv run procedure/explore.py --example` to find the July 1984 discussion of 
 
 ## Build the explorer
 
-Run `python3 explorer/build.py` from the repository root with Python 3.12 or later. Open `space/index.html` in a browser. The build verifies the v1.2.0 dataset in this checkout. The original source recipe still reproduces the first explorer.
+Run `python3 explorer/build.py` from the repository root with Python 3.12 or later. Open `space/index.html` in a browser. The build verifies the v1.2.1 dataset in this checkout. The original source recipe still reproduces the first explorer.
 
 The HTML embeds [Archivo and IBM Plex Mono](explorer/fonts/) from Fontsource packages `@fontsource-variable/archivo` 5.3.1 and `@fontsource/ibm-plex-mono` 5.3.2. Both fonts use the SIL Open Font License.
 

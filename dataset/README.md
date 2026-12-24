@@ -56,7 +56,7 @@ This derivative contains dates, meeting types, agenda positions, identifiers, li
 
 ## Find discussions of German reunification
 
-[Open the 1989–1991 example](https://13fragments-german-cabinet-minutes-index.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991) or download the [topic table](matches/train.csv.gz) (487 kB). The heading rule for *Wiedervereinigung* finds five items. The same rule finds 42 in the screened bodies. Four items match both fields, giving 43 distinct items from 32 meetings.
+[Open the 1989–1991 example](https://13fragments-german-cabinet-minutes-index.static.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991) or download the [topic table](matches/train.csv.gz) (487 kB). The heading rule for *Wiedervereinigung* finds five items. The same rule finds 42 in the screened bodies. Four items match both fields, giving 43 distinct items from 32 meetings.
 
 The new `matches` table has one row per item and matching topic. The `matched_in` values are `heading`, `body`, or `both`. Use `item_id` to join to the index. The dates, agenda positions, and links also appear here so readers can open the CSV on its own. Run this query in DuckDB from the dataset folder.
 

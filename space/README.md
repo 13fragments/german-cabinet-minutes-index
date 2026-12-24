@@ -22,7 +22,7 @@ The index spans 1949–1995 and retrieval queries span 1949–1976. The explorer
 
 Rules tag 14,628 of 21,561 items using screened headings and bodies. Topic labels can reflect incidental mentions. Some text was unavailable for matching.
 
-[Explore German reunification in 1989–1991](https://13fragments-german-cabinet-minutes-index.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991). The 43 results include 38 that match only in the body. The 42 topic rules identify 6,312 additional items across the index. The search box accepts topic labels, dates, and IDs. Read the underlying text at the edition.
+[Explore German reunification in 1989–1991](https://13fragments-german-cabinet-minutes-index.static.hf.space/#find?topic=Wiedervereinigung&from=1989&to=1991). The 43 results include 38 that match only in the body. The 42 topic rules identify 6,312 additional items across the index. The search box accepts topic labels, dates, and IDs. Read the underlying text at the edition.
 
 | Task | Control | What to expect |
 |---|---|---|
@@ -32,4 +32,4 @@ Rules tag 14,628 of 21,561 items using screened headings and bodies. Topic label
 | Save results | Export CSV | Field labels and source links |
 | Cite a record | Cite | Date, position, and source URL |
 
-The explorer uses the v1.2.0 dataset and contains no archival prose. [Download the HTML](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.0/cabinet-index.html) to explore offline. It includes the data, both fonts, and their licenses.
+The explorer uses the v1.2.1 dataset and contains no archival prose. [Download the HTML](https://github.com/13fragments/german-cabinet-minutes-index/releases/download/v1.2.1/cabinet-index.html) to explore offline. It includes the data, both fonts, and their licenses.
