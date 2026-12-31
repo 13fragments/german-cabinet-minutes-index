@@ -58,7 +58,7 @@ python3 explorer/build.py --minutes data/edition --offline data/cabinet-minutes.
 
 Open `data/cabinet-minutes.html` locally. The builder also writes the hosted files to `space/`. Serve that directory over HTTPS or localhost for on-demand loading. The browser checks each download before displaying the text. The build verifies both input tables and the v1.2.1 index manifest.
 
-The HTML embeds [Archivo and IBM Plex Mono](explorer/fonts/) from Fontsource packages `@fontsource-variable/archivo` 5.3.1 and `@fontsource/ibm-plex-mono` 5.3.2. Both fonts use the SIL Open Font License.
+The HTML embeds [IBM Plex Sans, IBM Plex Serif, and IBM Plex Mono](explorer/fonts/). All three fonts use the SIL Open Font License.
 
 ## Rebuild with your own export
 

@@ -5,8 +5,8 @@ app_file: index.html
 datasets:
   - 13fragments/german-cabinet-minutes
   - 13fragments/german-cabinet-minutes-index
-colorFrom: blue
-colorTo: indigo
+colorFrom: green
+colorTo: gray
 ---
 
 # German cabinet minutes, 1949–1995
